@@ -6,7 +6,7 @@ import { Button, CtaBand, PageHero, StatRow } from "@/components/ui";
 import { CONSULTATION_HREF } from "@/lib/site";
 import { getCaseStudies, getIndustryNav } from "@/server/content";
 
-const title = "Case Studies: Software We Have Shipped";
+const title = "Software Development Case Studies and Results";
 const description =
   "Read how Apps Solutions Tech delivered POS, hospital management, ERP, AI assistants and mobile apps for clients in Canada and abroad, with the numbers that followed.";
 
@@ -29,7 +29,7 @@ export default async function CaseStudiesPage() {
       <PageHero
         eyebrow="Software development case studies"
         path="/case-studies"
-        title="Results our clients can show their board."
+        title="Software we have built, and what changed."
         lead="Each story covers the problem, the decisions we made and the numbers measured after launch. Client names are withheld under NDA."
         crumbs={[{ label: "Case Studies" }]}
       >

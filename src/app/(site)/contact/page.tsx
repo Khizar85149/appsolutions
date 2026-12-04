@@ -7,9 +7,9 @@ import { CONSULTATION_HREF, site } from "@/lib/site";
 import { getServiceNav } from "@/server/content";
 import type { Faq } from "@/lib/types";
 
-const title = "Contact Us";
+const title = "Contact Us: Get a Software Development Quote";
 const description =
-  "Send Apps Solutions Tech your project brief and a senior engineer will reply within one business day. Based in Canada, working with clients across North America, Europe and the Middle East.";
+  "Tell us what you need built and get a reply within one business day. Custom software, apps, ERP, POS and AI projects for clients in Canada, the United States and abroad.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/contact" });
 

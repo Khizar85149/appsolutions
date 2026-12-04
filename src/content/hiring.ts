@@ -1,7 +1,7 @@
 import type { TitledText } from "@/lib/types";
 
 /**
- * The four stage hiring process behind the "top 3%" figure.
+ * The four stage hiring process shown on the about and careers pages.
  * Pass-through rates are illustrative. REPLACE with real funnel data.
  */
 export const hiringStages: (TitledText & { pass: string })[] = [

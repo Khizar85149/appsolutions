@@ -56,7 +56,22 @@ export async function SiteChrome({ children }: { children: ReactNode }) {
             addressCountry: "CA",
           })),
           areaServed: ["CA", "US"],
-          knowsAbout: serviceNav.map((s) => s.name),
+          slogan: site.tagline,
+          knowsAbout: [
+            "Custom software development",
+            "Web application development",
+            "Mobile app development",
+            ...serviceNav.map((s) => s.name),
+          ],
+          // The services, as a catalogue that search engines and AI assistants can read.
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Software development services",
+            itemListElement: serviceNav.map((s) => ({
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: s.name, description: s.blurb, url: `${site.url}/services/${s.slug}` },
+            })),
+          },
           // Profiles and phone numbers are published only once they are real.
           ...(/linkedin\.com\/(company|in)\//.test(site.social.linkedin) ? { sameAs: [site.social.linkedin] } : {}),
         }}

@@ -8,9 +8,9 @@ import { Button, CtaBand, JsonLd, PageHero, SectionHeading, StatRow } from "@/co
 import { getServices } from "@/server/content";
 import { CONSULTATION_HREF, site } from "@/lib/site";
 
-const title = "Software Development Services";
+const title = "Custom Software Development Services in Canada";
 const description =
-  "Full stack and front end development, ERP systems, AI chatbots and automation, mobile apps, custom POS and hospital and restaurant management software. Built by the senior engineers of a Canadian software company.";
+  "Custom software development services: web and mobile apps, ERP and POS systems, AI chatbots and automation, and hospital and restaurant software. Free consultation.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/services" });
 

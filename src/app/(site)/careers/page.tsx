@@ -9,9 +9,9 @@ import { hiringStages } from "@/content/hiring";
 import { site } from "@/lib/site";
 import type { IconKey } from "@/lib/types";
 
-const title = "Careers: Engineering, Design and Delivery Roles";
+const title = "Software Developer Jobs in Toronto and Remote";
 const description =
-  "Join Apps Solutions Tech in Toronto or remotely. We hire the top 3% of applicants through a four stage process and put them on software that businesses run on.";
+  "Join Apps Solutions Tech in Toronto or remotely. Open engineering, design and delivery roles, a clear four stage hiring process and real client work from the first month.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/careers" });
 
@@ -70,7 +70,7 @@ export default async function CareersPage() {
       <section className="wrap section">
         <SectionHeading
           eyebrow="The hiring bar"
-          title="Four stages. About 3% receive an offer."
+          title="Four stages, and a reply at every one."
           lead="The process is demanding and we tell you that up front. It takes two to three weeks, every stage is run by working engineers, and you get written feedback wherever you stop."
         />
         <ol className="mt-12 grid border-t border-rule md:mt-16 md:grid-cols-2 lg:grid-cols-4">

@@ -266,7 +266,7 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 /** Closing call to action. Place it as the last section of every page. */
 export function CtaBand({
   title = "Tell us what you need built. Leave with a plan.",
-  lead = "Thirty minutes with a senior engineer, not a salesperson. You get a candid view of scope, risks and budget, and a written summary within two business days.",
+  lead = "Thirty minutes with someone who builds software, not a salesperson. You get an honest view of scope, cost and timing, and a short written summary afterwards.",
   primaryLabel = "Book a free consultation",
   primaryHref = CONSULTATION_HREF,
   secondaryLabel = "Send a project brief",
@@ -303,7 +303,7 @@ export function CtaBand({
               {intake.slotsOpen} of {intake.slotsTotal} project starts still open.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-fog">
-              We cap new engagements each quarter so every client gets a senior team. Once the slots are taken, the
+              We take on a limited number of new projects each quarter so every client gets proper attention. Once the slots are taken, the
               next start date moves to the following quarter.
             </p>
           </div>

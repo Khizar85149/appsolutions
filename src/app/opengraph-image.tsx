@@ -30,7 +30,7 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
           <div style={{ fontSize: 76, lineHeight: 1.04, letterSpacing: -3, maxWidth: 980 }}>
-            Serious software, built by the top 3% of engineers.
+            Software that fits the way your business works.
           </div>
           <div style={{ fontSize: 28, color: "#a2a59a" }}>
             ERP. AI automation. Mobile apps. POS and management systems. Based in Canada.

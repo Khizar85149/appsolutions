@@ -16,23 +16,23 @@ export const metadata: Metadata = {
 const reasons: { icon: IconKey; title: string; body: string }[] = [
   {
     icon: "users",
-    title: "Three in every hundred applicants are hired",
-    body: "Each engineer passes a code review, a system design interview, a live build and a client communication assessment. The people who pass are the people on your project.",
+    title: "Experienced developers on every project",
+    body: "The people you meet on the first call are the people who build your software. You can message them directly, and they explain things in plain language.",
   },
   {
     icon: "handshake",
-    title: "Accountability in your time zone",
-    body: "Your account lead, contract and escalation path sit in Canada. You get answers during your working day, from a named person who is responsible for the result.",
+    title: "One person to talk to",
+    body: "You get a single point of contact in Canada who answers during your working day and keeps you updated without being chased.",
   },
   {
     icon: "document",
-    title: "A fixed scope before you commit",
-    body: "Every proposal lists deliverables, price and milestones. If the scope changes, you see the cost and approve it before any work begins.",
+    title: "A clear scope and price before we start",
+    body: "Every proposal lists what you get, what it costs and when. If something changes, you see the cost and approve it first.",
   },
   {
     icon: "lock",
-    title: "You own everything we build",
-    body: "Source code, designs and infrastructure live in your accounts from the first commit. There are no licence fees and no lock-in.",
+    title: "You own what we build",
+    body: "The code, designs and accounts are yours from day one. No licence fees and no lock-in.",
   },
 ];
 
@@ -40,46 +40,63 @@ const steps = [
   {
     when: "Day 1",
     title: "Consultation",
-    body: "A 30 minute call with a senior engineer. We ask about the business problem first and the technology second.",
+    body: "A free 30 minute call. We ask about your business first and the technology second.",
   },
   {
     when: "Week 1",
     title: "Scope and proposal",
-    body: "You receive a written scope, architecture outline, fixed price and delivery plan. No charge and no obligation.",
+    body: "You receive a short written scope, a price and a timeline. No charge and no obligation.",
   },
   {
     when: "Every 2 weeks",
     title: "Build and demo",
-    body: "Work ships in two week sprints. Each one ends with a live demo on a staging environment you can use yourself.",
+    body: "Every two weeks you see working software and try it yourself, so there are no surprises at the end.",
   },
   {
     when: "Launch onward",
     title: "Release and support",
-    body: "We handle deployment, monitoring and handover. Most clients keep the same team on a support retainer afterwards.",
+    body: "We launch it with you and stay available for fixes, updates and new features afterwards.",
   },
 ];
 
 const faqs: Faq[] = [
   {
-    q: "How much does a custom software project cost?",
-    a: "It depends on scope, integrations and compliance requirements. Most first releases fall between $25,000 and $150,000 USD. You get a fixed price after the free consultation, before you commit to anything.",
+    q: "What does Apps Solutions Tech do?",
+    a: "Apps Solutions Tech is a custom software development company based in Toronto, Canada. We build web applications, iOS and Android apps, ERP and POS systems, AI chatbots and AI automation for small and mid-sized businesses.",
   },
   {
-    q: "How soon can you start, and how long will it take?",
-    a: "A team is usually assigned within two weeks of a signed proposal. A focused first release typically takes 8 to 16 weeks. ERP and hospital systems are delivered in phases over a longer period, with usable modules going live along the way.",
+    q: "How much does custom software development cost?",
+    a: "It depends on how much the software has to do and what it must connect to. A small project such as a chatbot or a simple app costs far less than a full ERP. After a free 30 minute call you receive a written scope and price, so you know the cost before you commit to anything.",
   },
   {
-    q: "Who will actually work on my project?",
-    a: "A dedicated team: a delivery manager, a lead engineer and the engineers and designers the scope calls for. You meet them before work starts and they stay with the project. We do not rotate people between clients mid-build.",
+    q: "How long does it take to build an app or a custom system?",
+    a: "A focused first version usually takes 8 to 16 weeks. Larger systems such as an ERP are delivered in stages, with useful parts going live along the way. You see working software every two weeks.",
   },
   {
-    q: "Can you take over or modernise software we already have?",
-    a: "Yes. We begin with a technical audit of the code, data and infrastructure, then recommend whether to stabilise, extend or rebuild in phases. Your current system keeps running while the work is done.",
+    q: "Do you work with small businesses and startups?",
+    a: "Yes. Most of our clients are small and mid-sized businesses and early stage companies. We start with the smallest version that solves the problem and add to it once it is in use.",
   },
   {
-    q: "What happens after launch?",
-    a: "Every project includes a warranty period for defects. After that, support retainers cover monitoring, security updates and new features with agreed response times.",
+    q: "Do you work with clients outside Canada?",
+    a: "Yes. We are based in Toronto and work remotely with clients across Canada, the United States and abroad. Meetings are held by video call during your working day.",
   },
+  {
+    q: "Can you take over or improve software we already have?",
+    a: "Yes. We review the existing code and data first, then recommend whether to fix, extend or rebuild it in stages. Your current system keeps running while the work is done.",
+  },
+  {
+    q: "Who owns the code, and what happens after launch?",
+    a: "You own the code, designs and accounts from the first day. After launch we fix any defects at no charge for an agreed period and stay available for updates and new features.",
+  },
+];
+
+/** Plain facts about the company, stated once in a form people and AI search tools can quote. */
+const facts = [
+  { label: "What we do", value: "Custom software development: web apps, mobile apps, ERP, POS, AI chatbots and AI automation" },
+  { label: "Who we work with", value: "Small and mid-sized businesses and startups" },
+  { label: "Where we are", value: "Toronto, Canada. We work with clients across Canada, the United States and abroad" },
+  { label: "How we price", value: "A written scope and price before any work starts" },
+  { label: "First step", value: "A free 30 minute consultation" },
 ];
 
 export default async function HomePage() {
@@ -96,11 +113,11 @@ export default async function HomePage() {
         <div className="wrap flex min-h-[calc(100svh-4rem)] flex-col justify-end pb-10 pt-20 md:min-h-[calc(100svh-4.5rem)] md:pb-14 md:pt-28">
           <div className="max-w-4xl">
             <HeroHeading label="Custom software development company in Canada" size="display">
-              Serious software, built by the top 3% of engineers.
+              Software that fits the way your business works.
             </HeroHeading>
             <p className="lead mt-7 max-w-2xl text-paper/75">
-              We design, build and run ERP systems, AI automation, mobile apps and custom platforms for companies
-              whose operations depend on them. Built by senior engineers and delivered on a scope and price you approve before we start.
+              We build web and mobile apps, ERP and POS systems, and AI chatbots and automation for small and
+              growing businesses. You get a clear scope, a fair price agreed up front, and a team that is easy to reach.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button href={CONSULTATION_HREF} variant="lime" arrow>
@@ -111,8 +128,8 @@ export default async function HomePage() {
               </Button>
             </div>
             <p className="mt-6 text-sm text-paper/70">
-              Free 30 minute call with a senior engineer. {intake.slotsOpen} of {intake.slotsTotal} project starts
-              still open for {intake.period}.
+              Free 30 minute call, no obligation. {intake.slotsOpen} of {intake.slotsTotal} project starts still
+              open for {intake.period}.
             </p>
           </div>
 
@@ -127,8 +144,8 @@ export default async function HomePage() {
         <div className="wrap">
           <SectionHeading
             eyebrow="What we build"
-            title="Eight practices. One accountable team."
-            lead="Whatever the system, the same senior people design it, build it and stay to support it."
+            title="Software development services for your business."
+            lead="From a first app to the system your whole team works in, built and supported by the same people."
             action={<ArrowLink href="/services">All services</ArrowLink>}
           />
           <RevealGroup as="ul" className="mt-12 grid border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
@@ -160,10 +177,9 @@ export default async function HomePage() {
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Eyebrow>Why companies choose us</Eyebrow>
-            <h2 className="h2 mt-3">Senior engineers. One accountable Canadian team.</h2>
+            <h2 className="h2 mt-3">A software team that is easy to work with.</h2>
             <p className="lead mt-5 text-stone">
-              Most software projects fail on communication and ownership, not on code. We built the company around
-              fixing both.
+              Good software depends on clear communication as much as good code. We keep both simple.
             </p>
             <div className="mt-8">
               <Button href="/about" variant="outline">
@@ -190,8 +206,8 @@ export default async function HomePage() {
         <div className="wrap">
           <SectionHeading
             eyebrow="Selected work"
-            title="Results our clients report to their boards."
-            lead="Each engagement is measured against a number agreed at the start."
+            title="Recent projects and what changed."
+            lead="A few examples of the software we have built and the difference it made."
             action={<ArrowLink href="/case-studies">All case studies</ArrowLink>}
           />
           <RevealGroup className="mt-12 grid gap-8 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
@@ -206,8 +222,8 @@ export default async function HomePage() {
       <section className="section border-t border-rule">
         <div className="wrap">
           <SectionHeading
-            eyebrow="How an engagement runs"
-            title="From first call to live software, with no surprises in between."
+            eyebrow="How it works"
+            title="From first call to launch in four clear steps."
           />
           <RevealGroup as="ol" className="mt-12 grid border-t border-rule md:mt-16 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
@@ -241,8 +257,8 @@ export default async function HomePage() {
         <div className="wrap">
           <SectionHeading
             eyebrow="Industries"
-            title="We already know how your sector runs."
-            lead="Regulations, peak hours, legacy systems and the people who use the software on a busy day."
+            title="Software built for your industry."
+            lead="We learn how your business runs day to day, then shape the software around it."
             action={<ArrowLink href="/industries">All industries</ArrowLink>}
           />
           <RevealGroup as="ul" className="mt-12 grid border-t border-rule md:mt-16 md:grid-cols-2 md:gap-x-16">
@@ -288,12 +304,34 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* Company facts */}
+      <section className="section border-t border-rule bg-paper-deep">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+          <div>
+            <Eyebrow>At a glance</Eyebrow>
+            <h2 className="h2 mt-3">A custom software development company in Toronto, Canada.</h2>
+            <p className="body mt-5 text-stone">
+              {site.name} designs, builds and supports custom software for small and mid-sized businesses: web
+              applications, mobile apps for iOS and Android, ERP and POS systems, AI chatbots and AI automation.
+            </p>
+          </div>
+          <dl className="border-t border-rule">
+            {facts.map((f) => (
+              <div key={f.label} className="grid gap-1 border-b border-rule py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                <dt className="text-sm text-stone">{f.label}</dt>
+                <dd className="font-medium leading-snug">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="section border-t border-rule">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <div>
             <Eyebrow>Before you ask</Eyebrow>
-            <h2 className="h2 mt-3">The questions every buyer raises first.</h2>
+            <h2 className="h2 mt-3">Common questions about working with us.</h2>
             <p className="body mt-5 text-stone">
               Something else on your mind?{" "}
               <Link href="/contact" className="link text-ink">

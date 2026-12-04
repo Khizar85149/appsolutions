@@ -74,7 +74,12 @@ export default async function ServicePage({ params }: Props) {
       {/* Outcomes */}
       <section className="pt-4 md:pt-8">
         <div className="wrap">
-          <h2 className="sr-only">What to expect</h2>
+          {/* One plain paragraph that says what the service is. Search engines and AI assistants quote this. */}
+          <div className="max-w-3xl py-10 md:py-14">
+            <h2 className="eyebrow text-moss">{service.name} at {site.name}</h2>
+            <p className="lead mt-4">{service.summary}</p>
+          </div>
+          <h3 className="sr-only">What to expect</h3>
           <StatRow stats={service.outcomes} />
         </div>
       </section>
@@ -220,8 +225,20 @@ export default async function ServicePage({ params }: Props) {
           serviceType: service.name,
           description: service.seo.description,
           url,
-          provider: { "@type": "Organization", name: site.name, url: site.url },
-          areaServed: ["Canada", "United States"],
+          provider: { "@id": `${site.url}/#organization` },
+          areaServed: [
+            { "@type": "Country", name: "Canada" },
+            { "@type": "Country", name: "United States" },
+          ],
+          audience: { "@type": "BusinessAudience", name: "Small and mid-sized businesses" },
+          category: "Custom software development",
+          offers: {
+            "@type": "Offer",
+            name: "Free 30 minute consultation",
+            price: "0",
+            priceCurrency: "CAD",
+            url: `${site.url}/consultation`,
+          },
         }}
       />
       <JsonLd

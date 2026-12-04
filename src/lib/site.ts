@@ -10,10 +10,10 @@ export const site = {
   /** Live domain. No trailing slash. Canonical URLs, the sitemap and social tags are all built from this. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://appssolutionstech.com").replace(/\/$/, ""),
   /** Date the content last changed, reported to search engines in the sitemap. Update when you publish edits. */
-  lastUpdated: "2026-11-26",
-  tagline: "Software engineering for companies that cannot afford a second attempt.",
+  lastUpdated: "2026-12-04",
+  tagline: "Practical software for growing businesses, built by a team that is easy to work with.",
   description:
-    "Apps Solutions Tech is a Canadian custom software development company building ERP systems, AI chatbots and automation, mobile apps and POS software.",
+    "Apps Solutions Tech is a Canadian custom software development company. We build web and mobile apps, ERP and POS systems, AI chatbots and automation.",
   email: "hello@appssolutionstech.com", // REPLACE
   careersEmail: "careers@appssolutionstech.com", // REPLACE
   phoneCanada: "+1 (000) 000-0000", // REPLACE
@@ -29,12 +29,15 @@ export const site = {
   social: {
     linkedin: "https://www.linkedin.com/", // REPLACE
   },
-  /** Headline numbers. REPLACE with audited figures before launch. */
+  /**
+   * Headline figures on the home page. These are commitments about how we
+   * work, not performance claims, so each one must stay true.
+   */
   stats: [
-    { value: "Top 3%", label: "of engineering applicants are hired" },
-    { value: "120+", label: "products and systems shipped" },
-    { value: "94%", label: "of clients return for a second project" },
-    { value: "48 hrs", label: "from first call to a written scope" },
+    { value: "30 min", label: "free first call, with no obligation" },
+    { value: "1 day", label: "to reply to every enquiry" },
+    { value: "2 weeks", label: "between working demos" },
+    { value: "100%", label: "of the code is yours" },
   ],
   /** Shown in availability notices. Keep this truthful and current. */
   intake: {

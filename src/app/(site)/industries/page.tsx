@@ -8,7 +8,7 @@ import { Button, CtaBand, JsonLd, PageHero, SectionHeading } from "@/components/
 import { getIndustries } from "@/server/content";
 import { CONSULTATION_HREF, site } from "@/lib/site";
 
-const title = "Industries We Build Software For";
+const title = "Industry Software Development: Healthcare, Retail and More";
 const description =
   "Software development for healthcare, restaurants and hospitality, retail, financial services, logistics, real estate, education and manufacturing, built to each sector's regulations.";
 

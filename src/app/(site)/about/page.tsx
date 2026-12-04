@@ -6,9 +6,9 @@ import { hiringStages } from "@/content/hiring";
 import { CONSULTATION_HREF, site } from "@/lib/site";
 import type { IconKey } from "@/lib/types";
 
-const title = "About Us: A Canadian Software Engineering Company";
+const title = "About Us: Software Development Company in Toronto";
 const description =
-  "Apps Solutions Tech is a Canadian software company with a senior engineering team. Learn how we hire the top 3%, run delivery and protect your IP.";
+  "Apps Solutions Tech is a custom software development company in Toronto, Canada. See how we work, who you deal with and how we protect your code.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/about" });
 
@@ -91,8 +91,8 @@ export default function AboutPage() {
             </p>
             <p className="body text-stone">
               Apps Solutions Tech is built around that gap. Our Canadian head office owns the client relationship, the
-              contract and the delivery plan. Engineering and design are staffed only by people who pass a four stage
-              hiring process that about 3% of applicants complete.
+              contract and the delivery plan. Engineering and design are staffed by people who have passed the same four
+              stage hiring process.
             </p>
             <p className="body text-stone">
               You get one team with one standard, and a named person in Canada who answers for the result.
@@ -160,9 +160,9 @@ export default function AboutPage() {
 
       <section className="wrap section">
         <SectionHeading
-          eyebrow="The top 3%"
+          eyebrow="How we hire"
           title="How an engineer earns a seat on your project."
-          lead="Out of every 100 people who apply, about 3 are hired. Each stage removes a different kind of risk from your project."
+          lead="Everyone who works on client projects goes through the same four stages. Each one checks something that matters to you."
           action={<ArrowLink href="/careers">See open roles</ArrowLink>}
         />
         <ol className="mt-12 border-t border-rule md:mt-16">

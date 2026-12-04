@@ -45,9 +45,9 @@ export const industries: Industry[] = [
       { q: "How do you train clinical staff?", a: "Training runs on each shift, in short sessions on the ward, with super users appointed in every department. Engineers stay on call through the first weeks of use." },
     ],
     seo: {
-      title: "Healthcare Software Development",
+      title: "Healthcare Software Development Company",
       description:
-        "Healthcare software development: hospital management systems, patient portals and HL7 and FHIR integrations built to PHIPA, PIPEDA and HIPAA requirements.",
+        "Healthcare software development company. Hospital management systems, patient portals and HL7 and FHIR integrations built to PHIPA, PIPEDA and HIPAA rules.",
     },
   },
   {
@@ -86,7 +86,7 @@ export const industries: Industry[] = [
       { q: "Can we roll out one location at a time?", a: "That is how we recommend doing it. A pilot site runs for two to four weeks, feedback is built in, then remaining locations go live in waves with support during each first week." },
     ],
     seo: {
-      title: "Restaurant and Hospitality Software Development",
+      title: "Restaurant Software Development: POS, KDS and Ordering",
       description:
         "Restaurant software development: custom POS, kitchen display systems, online ordering, inventory and multi-branch reporting that keeps working offline.",
     },
@@ -127,9 +127,9 @@ export const industries: Industry[] = [
       { q: "Can you connect our POS, ERP and online store?", a: "Yes. We integrate stock, orders, prices and customers across systems through APIs, with reconciliation reports that flag any mismatch." },
     ],
     seo: {
-      title: "Retail and E-commerce Software Development",
+      title: "Retail and E-commerce Software Development Company",
       description:
-        "Retail and e-commerce development: headless storefronts in Next.js, connected POS and unified inventory and order management across every channel.",
+        "Retail and e-commerce software development. Online stores in Next.js, connected POS and one inventory and order system across every channel. Free consultation.",
     },
   },
   {
@@ -169,9 +169,9 @@ export const industries: Industry[] = [
       { q: "Can AI be used safely with regulated customer communication?", a: "With limits. Assistants answer only from approved content, cite sources, avoid advice and escalate regulated topics to licensed staff. Every conversation is logged for review." },
     ],
     seo: {
-      title: "Fintech and Financial Services Software Development",
+      title: "Fintech Software Development Company",
       description:
-        "Financial services software development: onboarding and KYC, lending platforms, reconciliation and AI support built to SOC 2, PCI DSS and FINTRAC requirements.",
+        "Fintech software development company. Client onboarding and KYC, lending platforms and reconciliation built to SOC 2, PCI DSS and FINTRAC requirements.",
     },
   },
   {
@@ -210,9 +210,9 @@ export const industries: Industry[] = [
       { q: "Do you build route optimisation?", a: "We integrate proven optimisation engines and tune them to your constraints: time windows, vehicle types, driver hours and priorities. Dispatchers keep the ability to override." },
     ],
     seo: {
-      title: "Logistics and Supply Chain Software Development",
+      title: "Logistics Software Development: Dispatch and Tracking",
       description:
-        "Logistics software development: driver apps, dispatch and route planning, tracking portals and warehouse systems with EDI and telematics integration.",
+        "Logistics software development: driver apps, dispatch and route planning, shipment tracking portals and warehouse systems with EDI integration.",
     },
   },
   {
@@ -251,9 +251,9 @@ export const industries: Industry[] = [
       { q: "Does it connect to our accounting software?", a: "Yes. Rent, fees and owner disbursements sync to QuickBooks, Xero, Yardi or your existing property accounting system." },
     ],
     seo: {
-      title: "Real Estate Software Development",
+      title: "Real Estate Software Development: CRM and Portals",
       description:
-        "Real estate software development: listing platforms with MLS integration, CRM and lead automation, and tenant and owner portals with online payments.",
+        "Real estate software development: listing websites with MLS integration, real estate CRM and lead follow-up, and tenant and owner portals. Free consultation.",
     },
   },
   {
@@ -292,9 +292,9 @@ export const industries: Industry[] = [
       { q: "Will it cope with exam week?", a: "We load test at ten times normal traffic before each peak period, configure autoscaling and keep engineers on call during exams and enrolment." },
     ],
     seo: {
-      title: "Education Software Development",
+      title: "Education Software Development: LMS and School Systems",
       description:
-        "Education software development: learning platforms, student information systems and admissions portals with LTI integration, single sign on and WCAG 2.2 AA accessibility.",
+        "Education software development: learning management systems, student information systems and admissions portals with single sign on and WCAG accessibility.",
     },
   },
   {
@@ -333,9 +333,9 @@ export const industries: Industry[] = [
       { q: "Do you support EDI with our customers and suppliers?", a: "Yes. We implement X12 and EDIFACT documents such as purchase orders, ship notices and invoices through your VAN or direct AS2 connections." },
     ],
     seo: {
-      title: "Manufacturing Software and ERP Development",
+      title: "Manufacturing ERP and MES Software Development",
       description:
-        "Manufacturing software development: ERP with MRP, shop floor data capture, quality and traceability, and live job costing for manufacturers and distributors.",
+        "Manufacturing software development: ERP with MRP, shop floor data capture, quality and traceability, and live job costing for manufacturers. Free consultation.",
     },
   },
 ];

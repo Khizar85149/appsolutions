@@ -7,9 +7,9 @@ import { Eyebrow, JsonLd, PageHero } from "@/components/ui";
 import { getConsultations } from "@/server/content";
 import { site } from "@/lib/site";
 
-const title = "Book a Free Consultation";
+const title = "Free Software Development Consultation";
 const description =
-  "Choose a free session with a senior Apps Solutions Tech engineer. Pick a time that suits you and receive a written summary of scope, risks and budget within two business days.";
+  "Book a free 30 minute software consultation. Talk through your app, ERP, POS or AI project and receive a written summary of scope, cost and timing afterwards.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/consultation" });
 

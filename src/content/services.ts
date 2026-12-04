@@ -60,9 +60,9 @@ export const services: Service[] = [
     industries: ["fintech", "logistics", "real-estate", "education"],
     caseStudies: ["logistics-driver-app", "hospital-management-system", "retail-storefront-rebuild"],
     seo: {
-      title: "Full Stack Development Services",
+      title: "Full Stack Web Development Company in Canada",
       description:
-        "Full stack web development by the senior engineers of a Canadian software company. React, Next.js, Node.js, .NET and cloud infrastructure, delivered in two week releases with full code ownership.",
+        "Full stack web development company in Canada. Custom web applications in React, Next.js, Node.js and .NET, delivered in two week releases. You own the code.",
     },
   },
   {
@@ -116,9 +116,9 @@ export const services: Service[] = [
     industries: ["retail-ecommerce", "fintech", "real-estate", "education"],
     caseStudies: ["retail-storefront-rebuild"],
     seo: {
-      title: "Front End Development Services in React and Next.js",
+      title: "React and Next.js Front End Development Services",
       description:
-        "Front end development in React and Next.js. Design systems, Core Web Vitals performance and WCAG 2.2 AA accessibility, built by senior engineers and migrated route by route.",
+        "Front end development services in React and Next.js. Fast, accessible websites and web apps with strong Core Web Vitals and WCAG 2.2 AA compliance.",
     },
   },
   {
@@ -173,9 +173,9 @@ export const services: Service[] = [
     industries: ["manufacturing", "logistics", "retail-ecommerce", "healthcare"],
     caseStudies: ["distributor-erp-migration"],
     seo: {
-      title: "Custom ERP System Development and Migration",
+      title: "Custom ERP Software Development Company",
       description:
-        "ERP development and migration for finance, inventory, purchasing and HR. Odoo, ERPNext and Dynamics 365 customisation with reconciled data migration and parallel run go live.",
+        "Custom ERP software development for finance, inventory, purchasing and HR. Odoo, ERPNext and Dynamics 365 customisation with safe data migration.",
     },
   },
   {
@@ -230,9 +230,9 @@ export const services: Service[] = [
     industries: ["fintech", "healthcare", "retail-ecommerce", "education"],
     caseStudies: ["lender-ai-support-assistant"],
     seo: {
-      title: "AI Chatbot Development for Support and Sales",
+      title: "AI Chatbot Development Services for Business",
       description:
-        "Custom AI chatbots that answer from your own data with citations, complete tasks through your APIs and hand over to staff. Built on Claude and GPT with guardrails and evaluation.",
+        "AI chatbot development services. Custom chatbots for customer support and sales that answer from your own data and hand over to staff when needed.",
     },
   },
   {
@@ -286,9 +286,9 @@ export const services: Service[] = [
     industries: ["fintech", "logistics", "healthcare", "manufacturing"],
     caseStudies: ["lender-ai-support-assistant"],
     seo: {
-      title: "AI Automation and Intelligent Document Processing",
+      title: "AI Automation Agency: Workflow and Document Automation",
       description:
-        "AI automation for invoices, claims, applications and back office workflows. Document extraction, workflow orchestration and exception queues with a full audit trail.",
+        "AI automation services for invoices, documents and back office workflows. We remove manual data entry between your systems, with a full audit trail.",
     },
   },
   {
@@ -343,9 +343,9 @@ export const services: Service[] = [
     industries: ["logistics", "healthcare", "restaurants-hospitality", "retail-ecommerce"],
     caseStudies: ["logistics-driver-app"],
     seo: {
-      title: "Mobile App Development for iOS and Android",
+      title: "Mobile App Development Company: iOS and Android",
       description:
-        "iOS and Android app development in Swift, Kotlin, React Native and Flutter. Offline first apps, store submission and release management by senior mobile engineers.",
+        "Mobile app development company for iOS and Android. Native and cross-platform apps in Swift, Kotlin, React Native and Flutter, from design to App Store release.",
     },
   },
   {
@@ -400,9 +400,9 @@ export const services: Service[] = [
     industries: ["restaurants-hospitality", "retail-ecommerce"],
     caseStudies: ["restaurant-group-pos-rollout"],
     seo: {
-      title: "Custom POS System Development for Retail and Restaurants",
+      title: "Custom POS Software Development: Retail and Restaurant",
       description:
-        "Custom point of sale systems with offline selling, multi-branch inventory and integrated payments. PCI aware architecture, no per terminal licence fees, full ownership.",
+        "Custom POS software development for retail and restaurants. Offline selling, multi-branch inventory and integrated payments, with no per terminal fees.",
     },
   },
   {
@@ -459,7 +459,7 @@ export const services: Service[] = [
     seo: {
       title: "Hospital and Restaurant Management Software Development",
       description:
-        "Custom hospital management systems and restaurant management software. Patient administration, EMR, billing, kitchen display, inventory and multi-site reporting with 24/7 support.",
+        "Custom hospital management system and restaurant management software development. Patient records, billing, kitchen display, inventory and reporting.",
     },
   },
 ];
