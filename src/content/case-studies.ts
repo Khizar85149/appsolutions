@@ -67,9 +67,9 @@ export const caseStudies: CaseStudy[] = [
       role: "Director of Operations, restaurant group",
     },
     seo: {
-      title: "Case Study: Custom POS Rollout Across 14 Restaurants",
+      title: "Restaurant POS System Case Study: 14 Locations",
       description:
-        "How a 14 location restaurant group replaced three POS products with one offline-first system in 11 weeks and cut order to kitchen time by 38%.",
+        "Restaurant POS case study: a 14 location group replaced three POS products with one offline-first system in 11 weeks and cut order to kitchen time by 38%.",
     },
   },
   {
@@ -135,9 +135,9 @@ export const caseStudies: CaseStudy[] = [
       role: "Medical Director, private hospital",
     },
     seo: {
-      title: "Case Study: Hospital Management System for a 220 Bed Hospital",
+      title: "Hospital Management System Case Study: 220 Beds",
       description:
-        "A 220 bed private hospital replaced paper files and four disconnected tools with one hospital management system. Registration waits fell by 52%.",
+        "Hospital management system case study: a 220 bed private hospital replaced paper files and four separate tools with one system. Registration waits fell 52%.",
     },
   },
   {
@@ -203,9 +203,9 @@ export const caseStudies: CaseStudy[] = [
       role: "Chief Financial Officer, industrial distributor",
     },
     seo: {
-      title: "Case Study: ERP Migration for a Manufacturer and Distributor",
+      title: "ERP Migration Case Study: Manufacturer and Distributor",
       description:
-        "How an industrial manufacturer replaced a 17 year old ERP with a custom system in 9 months, with zero shipping days lost and 99.2% inventory accuracy.",
+        "ERP migration case study: a manufacturer replaced a 17 year old ERP with a custom system in 9 months, with zero shipping days lost and 99.2% stock accuracy.",
     },
   },
   {
@@ -271,9 +271,9 @@ export const caseStudies: CaseStudy[] = [
       role: "Head of Customer Operations, consumer lender",
     },
     seo: {
-      title: "Case Study: AI Support Assistant for a Regulated Lender",
+      title: "AI Customer Support Chatbot Case Study: Lender",
       description:
-        "A consumer lender deployed an AI assistant that resolves 61% of support chats from approved sources, with strict handover rules and zero audit findings.",
+        "AI chatbot case study: a consumer lender's AI assistant resolves 61% of support chats from approved sources, with strict handover rules and no audit findings.",
     },
   },
   {
@@ -334,9 +334,9 @@ export const caseStudies: CaseStudy[] = [
       role: "Vice President of Operations, freight carrier",
     },
     seo: {
-      title: "Case Study: Driver Mobile App for a 320 Truck Freight Carrier",
+      title: "Driver Mobile App Case Study: Freight Logistics",
       description:
-        "A regional freight carrier replaced paper proof of delivery with an offline-first iOS and Android app, cutting delivery to invoice time by 6 days.",
+        "Mobile app case study: a freight carrier replaced paper proof of delivery with an offline-first iOS and Android driver app and now invoices 6 days sooner.",
     },
   },
   {
@@ -397,9 +397,9 @@ export const caseStudies: CaseStudy[] = [
       role: "Director of E-commerce, home goods retailer",
     },
     seo: {
-      title: "Case Study: Next.js Storefront Rebuild for a Home Goods Retailer",
+      title: "Next.js E-commerce Rebuild Case Study: Retailer",
       description:
-        "A 9 store home goods retailer rebuilt its storefront in Next.js in 10 weeks. Mobile conversion rose 34% and page load fell from 5.8 to 1.4 seconds.",
+        "E-commerce case study: a 9 store home goods retailer rebuilt its online store in Next.js in 10 weeks. Mobile conversion rose 34% and pages load in 1.4 seconds.",
     },
   },
 ];

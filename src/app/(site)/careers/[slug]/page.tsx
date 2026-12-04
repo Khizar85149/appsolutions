@@ -21,11 +21,27 @@ export async function generateStaticParams() {
   return staticSlugs(await getJobs());
 }
 
+/** "<Role> job at <company>, <place>." followed by as much of the summary as fits in a search result. */
+function jobDescription(job: { title: string; location: string; summary: string }): string {
+  const lead = `${job.title} job at ${site.name}, ${job.location}.`;
+  const room = 160 - lead.length - 1;
+  if (job.summary.length <= room) return `${lead} ${job.summary}`;
+  const first = job.summary.match(/^[^.?!]+[.?!]/)?.[0] ?? "";
+  if (first && first.length <= room) return `${lead} ${first}`;
+  const cut = job.summary.slice(0, room - 3);
+  return `${lead} ${cut.slice(0, cut.lastIndexOf(" "))}...`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const job = await getJob(slug);
   if (!job) return {};
-  return pageMetadata({ title: `${job.title}, ${job.location}`, description: job.summary, path: `/careers/${job.slug}`, type: "website" });
+  return pageMetadata({
+    title: `${job.title} Job: ${job.location}`,
+    description: jobDescription(job),
+    path: `/careers/${job.slug}`,
+    type: "website",
+  });
 }
 
 function List({ title, items }: { title: string; items: string[] }) {
@@ -62,7 +78,7 @@ export default async function JobPage({ params }: Props) {
   return (
     <>
       <PageHero
-        eyebrow={job.department}
+        eyebrow={`Job opening, ${job.department}`}
         title={job.title}
         lead={job.summary}
         crumbs={[{ href: "/careers", label: "Careers" }, { label: job.title }]}

@@ -67,7 +67,7 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <PageHero
-        eyebrow={industry?.name ?? "Case study"}
+        eyebrow={industry ? `${industry.name} software case study` : "Software case study"}
         title={study.title}
         lead={study.summary}
         crumbs={[{ href: "/case-studies", label: "Case Studies" }, { label: study.client }]}
