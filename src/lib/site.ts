@@ -17,8 +17,8 @@ export const site = {
   "Practical software for growing businesses, built by a team that is easy to work with.",
  description:
   "Apps Solutions Tech is a Canadian custom software development company. We build web and mobile apps, ERP and POS systems, AI chatbots and automation.",
- email: "khizar@appssolutionstech.com", // REPLACE
- careersEmail: "khizar@appssolutionstech.com", // REPLACE
+ email: "hr@appssolutionstech.com", // REPLACE
+ careersEmail: "hr@appssolutionstech.com", // REPLACE
  phoneCanada: "", // REPLACE
  copyrightYear: 2026,
  offices: [
