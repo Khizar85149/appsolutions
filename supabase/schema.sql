@@ -328,3 +328,28 @@ create table if not exists public.admin_users (
 alter table public.admin_users enable row level security;
 grant all on public.admin_users to service_role;
 -- No policies: only the server (secret key) can read this table.
+
+-- ---------------------------------------------------------------------
+-- Email notification settings (/admin/settings/email): the SMTP mailbox the
+-- site sends from and who is told about new enquiries, applications and
+-- bookings. One row only. The password is stored encrypted by the website.
+-- ---------------------------------------------------------------------
+create table if not exists public.email_settings (
+  id                  boolean primary key default true check (id),
+  enabled             boolean not null default false,
+  host                text not null default '',
+  port                integer not null default 465 check (port between 1 and 65535),
+  security            text not null default 'ssl' check (security in ('ssl', 'starttls')),
+  username            text not null default '',
+  password            text not null default '',
+  from_name           text not null default '',
+  from_email          text not null default '',
+  to_emails           text[] not null default '{}',
+  notify_enquiries    boolean not null default true,
+  notify_applications boolean not null default true,
+  notify_bookings     boolean not null default true,
+  updated_at          timestamptz not null default now()
+);
+alter table public.email_settings enable row level security;
+grant all on public.email_settings to service_role;
+-- No policies: only the server (secret key) can read this table.

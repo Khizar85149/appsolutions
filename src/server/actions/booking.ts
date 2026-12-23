@@ -1,8 +1,9 @@
 "use server";
 
-import { isOfferedSlot } from "@/lib/scheduling";
+import { HOST_TIME_ZONE, isOfferedSlot } from "@/lib/scheduling";
 import { getConsultation } from "../content";
 import { EMAIL, fail, isRateLimited, text, TOO_MANY, visitorHash, type ActionResult } from "../guard";
+import { adminUrl, notifyTeam } from "../mail";
 import { getSupabase } from "../supabase";
 
 export interface BookingInput {
@@ -88,7 +89,7 @@ export async function bookConsultation(input: BookingInput): Promise<ActionResul
   }
   if ((blocked.count ?? 0) > 0) return SLOT_TAKEN;
 
-  const { error } = await db.from("bookings").insert({
+  const { data, error } = await db.from("bookings").insert({
     ...v,
     guests,
     consultation_slug: session.slug,
@@ -97,12 +98,38 @@ export async function bookConsultation(input: BookingInput): Promise<ActionResul
     ends_at: endsAt,
     time_zone: isTimeZone(timeZone) ? timeZone : "",
     ip_hash: ipHash,
-  });
+  }).select("id").single();
   if (error) {
     // 23P01: the bookings_no_overlap constraint refused the row. Someone else holds this time.
     if (error.code === "23P01") return SLOT_TAKEN;
     console.error(`[booking] insert failed: ${error.message}`);
     return fail();
   }
+  const when = new Intl.DateTimeFormat("en-CA", {
+    timeZone: HOST_TIME_ZONE,
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(new Date(startMs));
+  notifyTeam("bookings", {
+    subject: `New booking: ${v.name}, ${when}`,
+    intro: "A consultation call was booked through the website.",
+    rows: [
+      ["When", `${when} (Toronto time), ${session.duration} minutes`],
+      ["Session", session.name],
+      ["Name", v.name],
+      ["Email", v.email],
+      ["Company", v.company],
+      ["Phone", v.phone],
+      ["Guests", guests.join(", ")],
+      ["Budget", v.budget],
+    ],
+    long: { label: "Notes", text: v.notes },
+    link: { label: "Open in the admin panel", href: adminUrl(`bookings/${data.id}`) },
+    replyTo: v.email,
+  });
   return { ok: true };
 }

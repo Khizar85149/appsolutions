@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { MAX_RESUME_MB, RESUME_TYPES } from "@/lib/uploads";
 import { getJob } from "../content";
 import { EMAIL, fail, isRateLimited, text, TOO_MANY, visitorHash, type ActionResult } from "../guard";
+import { adminUrl, notifyTeam } from "../mail";
 import { getSupabase, RESUME_BUCKET } from "../supabase";
 
 /** The first bytes of a real PDF, DOCX (zip) or DOC (OLE) file. */
@@ -74,19 +75,35 @@ export async function submitApplication(form: FormData): Promise<ActionResult> {
     return fail();
   }
 
-  const { error } = await db.from("job_applications").insert({
+  const { data, error } = await db.from("job_applications").insert({
     ...v,
     job_slug: job.slug,
     job_title: job.title,
     resume_path: path,
     resume_name: file.name.slice(0, 200),
     ip_hash: ipHash,
-  });
+  }).select("id").single();
   if (error) {
     console.error(`[application] insert failed: ${error.message}`);
     // Do not leave a file behind that no application points to.
     await db.storage.from(RESUME_BUCKET).remove([path]);
     return fail();
   }
+  // The résumé is not attached: it stays in private storage and is downloaded from the admin panel.
+  notifyTeam("applications", {
+    subject: `New application: ${v.name} for ${job.title}`,
+    intro: "A new job application came in through the careers page.",
+    rows: [
+      ["Role", job.title],
+      ["Name", v.name],
+      ["Email", v.email],
+      ["Phone", v.phone],
+      ["Profile", v.link],
+      ["Résumé", file.name.slice(0, 200)],
+    ],
+    long: { label: "Note from the applicant", text: v.note },
+    link: { label: "Open the application and résumé", href: adminUrl(`applications/${data.id}`) },
+    replyTo: v.email,
+  });
   return { ok: true };
 }

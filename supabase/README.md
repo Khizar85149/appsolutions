@@ -121,3 +121,28 @@ password recovery, or delete and re-add the user.
 
 Sessions last 12 hours. The session cookie is signed with a key derived from
 `SUPABASE_SECRET_KEY`, so rotating that key signs every admin out.
+
+## Email notifications
+
+The site can email the team when an enquiry, a job application or a booking
+comes in. It sends through your own business mailbox (SMTP).
+
+1. **Once:** in Supabase open **SQL Editor**, paste
+   `supabase/updates/email-settings.sql` and press **Run**. (A fresh setup
+   from `schema.sql` already includes it.)
+2. In the admin panel open **Email notifications**. Enter the mail server
+   address, port, username and password from your email provider, the address
+   to send from and the address or addresses to notify.
+3. Press **Save and send test email**. If the test arrives, tick **Email
+   notifications are switched on** and save.
+
+- Use port 465 (SSL/TLS) or 587 (STARTTLS). Port 25 is blocked on Vercel.
+- Google Workspace and Microsoft 365 mailboxes need an app password, not the
+  normal sign-in password. Microsoft 365 also needs SMTP AUTH enabled for the
+  mailbox.
+- The password is stored encrypted, with a key derived from
+  `SUPABASE_SECRET_KEY`. If that key is rotated, enter the password again.
+- A submission is always saved first. If the email cannot be sent, the reason
+  is in Vercel > Logs under `[mail]`, and the record is still in the admin panel.
+- Résumés are not attached. The email links to the application in the admin
+  panel, where the résumé is downloaded.

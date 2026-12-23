@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
 import { TABLES, type ContentTable, type InboxTable, type RowValues } from "@/lib/admin-schema";
+import { loadEmailSettings, type EmailSettings } from "../mail";
 import { getSupabase } from "../supabase";
 
 /**
@@ -215,3 +216,21 @@ export const getBadges = cache(async (): Promise<{ enquiries: number; applicatio
   ]);
   return { enquiries: m.count ?? 0, applications: a.count ?? 0, bookings: b.count ?? 0 };
 });
+
+/* ------------------------------------------------------------------ */
+/* Email notifications                                                 */
+/* ------------------------------------------------------------------ */
+
+/** The email settings as the admin form shows them. The password itself never leaves the server. */
+export type EmailSettingsView = Omit<EmailSettings, "password"> & { hasPassword: boolean };
+
+/** Null when the email_settings table cannot be read, i.e. its SQL has not been run yet. */
+export async function getEmailSettings(): Promise<EmailSettingsView | null> {
+  await connection();
+  try {
+    const { password, ...rest } = await loadEmailSettings();
+    return { ...rest, hasPassword: password !== "" };
+  } catch {
+    return null;
+  }
+}

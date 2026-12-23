@@ -7,6 +7,7 @@ import {
   CalendarBlank,
   EnvelopeSimple,
   Notebook,
+  PaperPlaneTilt,
   SignOut,
   SquaresFour,
   Stack,
@@ -113,6 +114,12 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
             <NavLink href="/admin/content/consultation_types">
               <VideoCamera {...icon} />
               Session types
+            </NavLink>
+          </Group>
+          <Group label="Settings">
+            <NavLink href="/admin/settings/email">
+              <PaperPlaneTilt {...icon} />
+              Email notifications
             </NavLink>
           </Group>
         </nav>

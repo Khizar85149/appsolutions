@@ -1,6 +1,7 @@
 "use server";
 
 import { EMAIL, fail, isRateLimited, text, TOO_MANY, visitorHash, type ActionResult } from "../guard";
+import { adminUrl, notifyTeam } from "../mail";
 import { getSupabase } from "../supabase";
 
 export interface ContactInput {
@@ -48,10 +49,26 @@ export async function sendContactMessage(input: ContactInput): Promise<ActionRes
   const ipHash = await visitorHash();
   if (await isRateLimited(db, "contact_messages", ipHash, 5)) return fail(TOO_MANY);
 
-  const { error } = await db.from("contact_messages").insert({ ...v, ip_hash: ipHash });
+  const { data, error } = await db.from("contact_messages").insert({ ...v, ip_hash: ipHash }).select("id").single();
   if (error) {
     console.error(`[contact] insert failed: ${error.message}`);
     return fail();
   }
+  notifyTeam("enquiries", {
+    subject: `New enquiry from ${v.name} (${v.company})`,
+    intro: "A new enquiry came in through the contact form.",
+    rows: [
+      ["Name", v.name],
+      ["Email", v.email],
+      ["Company", v.company],
+      ["Phone", v.phone],
+      ["Service", v.service],
+      ["Budget", v.budget],
+      ["Start", v.timeline],
+    ],
+    long: { label: "What they need built", text: v.message },
+    link: { label: "Open in the admin panel", href: adminUrl(`enquiries/${data.id}`) },
+    replyTo: v.email,
+  });
   return { ok: true };
 }

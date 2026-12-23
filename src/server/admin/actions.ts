@@ -15,6 +15,7 @@ import {
 import { HOST_TIME_ZONE, zonedTimeToUtc } from "@/lib/scheduling";
 import { env, isSupabaseConfigured } from "../env";
 import { EMAIL, text } from "../guard";
+import { canSend, deliver, loadEmailSettings, sealSecret, type EmailSettings } from "../mail";
 import { getSupabase, RESUME_BUCKET } from "../supabase";
 import { isUuid } from "./data";
 import { createSession, destroySession, requireAdmin } from "./session";
@@ -217,5 +218,114 @@ export async function deleteBlock(id: string): Promise<Result> {
   const { error } = await db().from("availability_blocks").delete().eq("id", id);
   if (error) return failed("The block could not be removed. Please try again.");
   refreshAdmin();
+  return { ok: true };
+}
+
+/* ------------------------------------------------------------------ */
+/* Email notifications (SMTP)                                          */
+/* ------------------------------------------------------------------ */
+
+export interface EmailSettingsInput {
+  enabled: boolean;
+  host: string;
+  port: number | string;
+  security: string;
+  username: string;
+  /** Empty means "keep the password that is already saved". */
+  password: string;
+  from_name: string;
+  from_email: string;
+  /** One or more addresses separated by commas, spaces or new lines. */
+  to_emails: string;
+  notify_enquiries: boolean;
+  notify_applications: boolean;
+  notify_bookings: boolean;
+}
+
+const EMAIL_TABLE_MISSING =
+  "The email settings table does not exist yet. Run supabase/updates/email-settings.sql in Supabase (SQL Editor), then try again.";
+
+export async function saveEmailSettings(input: EmailSettingsInput): Promise<Result> {
+  await requireAdmin();
+
+  const host = text(input?.host, 200).toLowerCase();
+  const port = Number(input?.port);
+  const username = text(input?.username, 200);
+  const typedPassword = text(input?.password, 500);
+  const from_email = text(input?.from_email, 200).toLowerCase();
+  const to_emails = [...new Set(text(input?.to_emails, 2000).toLowerCase().split(/[\s,;]+/).filter(Boolean))];
+
+  let current: EmailSettings;
+  try {
+    current = await loadEmailSettings();
+  } catch (error) {
+    console.error(`[admin] could not read email_settings: ${error instanceof Error ? error.message : String(error)}`);
+    return failed(EMAIL_TABLE_MISSING);
+  }
+  const password = typedPassword || current.password;
+
+  const errors: Record<string, string> = {};
+  if (!/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/.test(host)) errors.host = "Enter the mail server address, e.g. smtp.yourprovider.com.";
+  if (!Number.isInteger(port) || port < 1 || port > 65535) errors.port = "Enter a port number, usually 465 or 587.";
+  else if (port === 25) errors.port = "Port 25 is blocked on Vercel. Use 465 or 587.";
+  if (!username) errors.username = "Enter the mailbox username, usually the full email address.";
+  if (!password) errors.password = "Enter the mailbox password.";
+  if (!EMAIL.test(from_email)) errors.from_email = "Enter the address the emails are sent from.";
+  if (to_emails.length === 0) errors.to_emails = "Enter at least one address to receive the notifications.";
+  else if (to_emails.length > 10) errors.to_emails = "You can add up to ten addresses.";
+  else if (to_emails.some((address) => !EMAIL.test(address))) errors.to_emails = "Check the addresses. Separate them with commas.";
+  if (Object.keys(errors).length > 0) return failed("Some fields need attention.", errors);
+
+  const { error } = await db()
+    .from("email_settings")
+    .upsert({
+      id: true,
+      enabled: input?.enabled === true,
+      host,
+      port,
+      security: input?.security === "starttls" ? "starttls" : "ssl",
+      username,
+      password: sealSecret(password),
+      from_name: text(input?.from_name, 120).replace(/[\r\n"<>]/g, ""),
+      from_email,
+      to_emails,
+      notify_enquiries: input?.notify_enquiries === true,
+      notify_applications: input?.notify_applications === true,
+      notify_bookings: input?.notify_bookings === true,
+      updated_at: new Date().toISOString(),
+    });
+  if (error) {
+    console.error(`[admin] saving email_settings failed: ${error.message}`);
+    return failed("The settings could not be saved. Please try again.");
+  }
+  refreshAdmin();
+  return { ok: true };
+}
+
+/** Sends a test email with the saved settings, whether or not notifications are switched on. */
+export async function sendTestEmail(): Promise<Result> {
+  const admin = await requireAdmin();
+  let settings: EmailSettings;
+  try {
+    settings = await loadEmailSettings();
+  } catch {
+    return failed(EMAIL_TABLE_MISSING);
+  }
+  if (!canSend(settings)) return failed("Save the mail server details first.");
+  try {
+    await deliver(settings, {
+      subject: "Test email from the website",
+      intro: "This is a test. If you are reading it, the website can send email through your mailbox.",
+      rows: [
+        ["Mail server", `${settings.host}:${settings.port}`],
+        ["Sent from", settings.from_email],
+        ["Sent to", settings.to_emails.join(", ")],
+        ["Requested by", admin.email],
+      ],
+    });
+  } catch (error) {
+    const reason = (error instanceof Error ? error.message : String(error)).replace(/\s+/g, " ").slice(0, 300);
+    return failed(`The mail server did not accept it: ${reason}`);
+  }
   return { ok: true };
 }
